@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Cards</title>
+  <meta name="description" content="Cards with soul — for weddings, birthdays, love, and every moment worth marking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+
+/* ═══════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════ */
+:root {
+  --coral:      #E5533A;
+  --coral-dk:   #C13D25;
+  --coral-lt:   #FF7A61;
+  --gold:       #D4960A;
+  --gold-lt:    #F0BE40;
+  --jade:       #2A7F62;
+  --jade-lt:    #3DAF87;
+  --plum:       #5C2D7E;
+  --navy:       #192B4A;
+  --rose:       #C45A7A;
+
+  /* Light theme (default) */
+  --bg:         #F9F8F4;
+  --surface:    #FFFFFF;
+  --surface-alt:#F2F0EA;
+  --text:       #16121F;
+  --text-soft:  #6B6180;
+  --text-faint: #9D97AF;
+  --border:     #E4E1D8;
+  --border-soft:#EDEBE4;
+
+  /* Hero is always dark */
+  --hero-bg:    #141218;
+  --hero-text:  #F5F1EC;
+  --hero-soft:  #7A7390;
+
+  /* Spacing */
+  --sp-2xs: 0.25rem;
+  --sp-xs:  0.5rem;
+  --sp-sm:  0.875rem;
+  --sp-md:  1.25rem;
+  --sp-lg:  2rem;
+  --sp-xl:  3.5rem;
+  --sp-2xl: 6rem;
+
+  /* Type */
+  --t-xs:   0.78rem;
+  --t-sm:   0.875rem;
+  --t-base: 1rem;
+  --t-lg:   1.125rem;
+  --t-xl:   1.375rem;
+  --t-2xl:  1.875rem;
+  --t-3xl:  2.75rem;
+  --t-hero: clamp(3.2rem, 6.5vw, 5.8rem);
+
+  --radius: 4px;
+  --radius-lg: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:         #141218;
+    --surface:    #1D1927;
+    --surface-alt:#24203A;
+    --text:       #F5F1EC;
+    --text-soft:  #9D97AF;
+    --text-faint: #554F68;
+    --border:     #2A2540;
+    --border-soft:#201C32;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:         #141218;
+  --surface:    #1D1927;
+  --surface-alt:#24203A;
+  --text:       #F5F1EC;
+  --text-soft:  #9D97AF;
+  --text-faint: #554F68;
+  --border:     #2A2540;
+  --border-soft:#201C32;
+}
+
+/* ═══════════════════════════════
+   RESET + BASE
+═══════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-lg);
+  height: 60px;
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.nav-logo .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--sp-lg);
+  align-items: center;
+}
+@media (max-width: 680px) { .nav-links { display: none; } }
+.nav-links a {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  color: var(--text-soft);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+
+.nav-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+}
+.nav-icon-btn:hover { background: var(--surface-alt); color: var(--text); }
+.nav-icon-btn svg { width: 18px; height: 18px; }
+
+.bag-count {
+  position: absolute;
+  top: 2px; right: 2px;
+  width: 14px; height: 14px;
+  background: var(--coral);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.nav-cta {
+  background: var(--coral);
+  color: #fff;
+  padding: 0.5em 1.25em;
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--coral-dk); }
+@media (max-width: 480px) { .nav-cta { display: none; } }
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero {
+  background: var(--hero-bg);
+  position: relative;
+  overflow: hidden;
+  padding: var(--sp-2xl) var(--sp-lg) var(--sp-xl);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-xl);
+  align-items: center;
+  min-height: 82vh;
+}
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: var(--sp-xl) var(--sp-lg);
+    gap: var(--sp-xl);
+  }
+}
+
+/* Subtle grid texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 44px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 44px);
+  pointer-events: none;
+}
+
+/* Kente stripe at bottom */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--coral)   0,     var(--coral)   20%,
+    var(--gold)    20%,   var(--gold)    40%,
+    var(--jade)    40%,   var(--jade)    60%,
+    var(--plum)    60%,   var(--plum)    80%,
+    var(--navy)    80%,   var(--navy)    100%
+  );
+}
+
+.hero-text { position: relative; z-index: 1; }
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: var(--sp-md);
+}
+.hero-label::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gold-lt);
+  flex-shrink: 0;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: var(--t-hero);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--hero-text);
+  text-wrap: balance;
+  margin-bottom: var(--sp-md);
+  letter-spacing: -0.025em;
+}
+.hero-headline .accent { color: var(--coral-lt); }
+.hero-headline .gold-word { color: var(--gold-lt); }
+
+.hero-sub {
+  font-size: var(--t-lg);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--hero-soft);
+  max-width: 40ch;
+  margin-bottom: var(--sp-xl);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--coral);
+  color: #fff;
+  padding: 0.85em 2em;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: var(--t-base);
+  letter-spacing: 0.015em;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--coral-dk); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost-hero {
+  padding: 0.85em 1.75em;
+  border-radius: var(--radius);
+  font-weight: 400;
+  font-size: var(--t-base);
+  color: var(--hero-text);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: border-color 0.2s, background 0.2s;
+  display: inline-block;
+}
+.btn-ghost-hero:hover {
+  border-color: rgba(255,255,255,0.45);
+  background: rgba(255,255,255,0.06);
+}
+
+/* Hero card cluster */
+.hero-cards {
+  position: relative;
+  z-index: 1;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 800px) {
+  .hero-cards { height: 260px; }
+}
+
+.hero-card {
+  position: absolute;
+  width: 150px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 6px 16px rgba(0,0,0,0.35);
+  transition: transform 0.4s cubic-bezier(0.22, 0.68, 0, 1.2);
+  cursor: pointer;
+}
+@media (max-width: 800px) { .hero-card { width: 110px; } }
+
+.hero-card:nth-child(1) { transform: rotate(-9deg) translate(-85px, 22px); z-index: 1; }
+.hero-card:nth-child(2) { transform: rotate(1.5deg) translate(5px, -28px);  z-index: 3; }
+.hero-card:nth-child(3) { transform: rotate(11deg)  translate(90px, 38px);  z-index: 2; }
+
+.hero-cards:hover .hero-card:nth-child(1) { transform: rotate(-12deg) translate(-105px, 35px); }
+.hero-cards:hover .hero-card:nth-child(2) { transform: rotate(0deg) translate(0, -42px); }
+.hero-cards:hover .hero-card:nth-child(3) { transform: rotate(14deg) translate(110px, 55px); }
+
+/* Stats bar */
+.hero-stats {
+  position: absolute;
+  bottom: var(--sp-lg);
+  left: var(--sp-lg);
+  z-index: 1;
+  display: flex;
+  gap: var(--sp-xl);
+}
+@media (max-width: 600px) { .hero-stats { gap: var(--sp-lg); } }
+
+.stat-item { }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--t-2xl);
+  font-weight: 600;
+  color: var(--hero-text);
+  line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--hero-soft);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════
+   CARD VISUAL SYSTEM
+   All CSS-drawn card designs
+═══════════════════════════════ */
+.card-visual {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.9rem;
+}
+
+.cv-inscription {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* ── Wedding 1: Ivory · kente stripe top · gold inner border ── */
+.d-w1 { background: #FDF6E4; }
+.d-w1::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 22%;
+  background: repeating-linear-gradient(
+    90deg,
+    #E5533A 0,     #E5533A 16.67%,
+    #D4960A 16.67%,#D4960A 33.33%,
+    #2A7F62 33.33%,#2A7F62 50%,
+    #5C2D7E 50%,   #5C2D7E 66.67%,
+    #192B4A 66.67%,#192B4A 83.33%,
+    #E5533A 83.33%,#E5533A 100%
+  );
+}
+.d-w1::after {
+  content: '';
+  position: absolute;
+  left: 9px; right: 9px;
+  top: calc(22% + 7px);
+  bottom: 9px;
+  border: 1px solid rgba(180,136,20,0.38);
+}
+.d-w1 .cv-inscription {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  color: #2C1E0A;
+}
+.d-w1 .cv-big { font-size: 1.25rem; font-weight: 500; display: block; }
+.d-w1 .cv-small {
+  font-size: 0.6rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A7050;
+  display: block;
+  margin-top: 0.3em;
+}
+
+/* ── Wedding 2: Forest green · two gold rings ── */
+.d-w2 { background: #1B3A2C; justify-content: center; gap: 1.5rem; }
+.d-w2::before {
+  content: '';
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212,150,10,0.75);
+  left: 12%;
+  top: 22%;
+}
+.d-w2::after {
+  content: '';
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212,150,10,0.75);
+  right: 12%;
+  top: 22%;
+}
+.d-w2 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #D8C9A0;
+}
+.d-w2 .cv-big { font-size: 0.95rem; display: block; }
+.d-w2 .cv-small { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(212,150,10,0.8); display: block; margin-top: 0.4em; }
+
+/* ── Birthday 1: Yellow · multicolor dots ── */
+.d-b1 {
+  background: #FFD933;
+  background-image:
+    radial-gradient(circle at 12% 18%, #E5533A 5px, transparent 5px),
+    radial-gradient(circle at 42% 12%, #2A7F62 4px, transparent 4px),
+    radial-gradient(circle at 72% 22%, #5C2D7E 5px, transparent 5px),
+    radial-gradient(circle at 88% 8%,  #192B4A 4px, transparent 4px),
+    radial-gradient(circle at 28% 42%, #5C2D7E 4px, transparent 4px),
+    radial-gradient(circle at 62% 38%, #E5533A 5px, transparent 5px),
+    radial-gradient(circle at 18% 65%, #2A7F62 5px, transparent 5px),
+    radial-gradient(circle at 80% 60%, #D4960A 4px, transparent 4px),
+    radial-gradient(circle at 50% 75%, #E5533A 4px, transparent 4px);
+}
+.d-b1 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #1A0F00;
+}
+.d-b1 .cv-big { font-size: 0.95rem; display: block; line-height: 1.2; }
+.d-b1 .cv-small { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(26,15,0,0.55); display: block; margin-top: 0.4em; }
+
+/* ── Birthday 2: Coral · scattered stars · white text ── */
+.d-b2 { background: #E5533A; }
+.d-b2::before {
+  content: '✦';
+  position: absolute;
+  inset: 0;
+  font-size: 1.4rem;
+  color: rgba(240,190,64,0.38);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding: 0.6rem 0.4rem;
+  letter-spacing: 0.8rem;
+  line-height: 2.2;
+  overflow: hidden;
+  word-break: break-all;
+}
+.d-b2 .cv-inscription { }
+.d-b2 .cv-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #fff;
+  display: block;
+}
+.d-b2 .cv-small { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.65); display: block; margin-top: 0.4em; }
+
+/* ── Love 1: Dusty rose · large heart ── */
+.d-l1 { background: #F2C0CC; justify-content: center; gap: 0.75rem; }
+.d-l1::before {
+  content: '♥';
+  position: absolute;
+  font-size: 5rem;
+  color: #C45A7A;
+  top: 20%;
+  opacity: 0.9;
+  line-height: 1;
+}
+.d-l1 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #5C1A35;
+}
+.d-l1 .cv-big { font-size: 1rem; font-weight: 500; display: block; }
+.d-l1 .cv-small { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4058; display: block; margin-top: 0.35em; }
+
+/* ── Love 2: Deep plum · horizontal line texture · white text ── */
+.d-l2 {
+  background: #3D1F5C;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 9px,
+    rgba(212,150,10,0.18) 9px,
+    rgba(212,150,10,0.18) 10px
+  );
+}
+.d-l2::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(61,31,92,0.0) 0%, rgba(61,31,92,1) 100%);
+  top: 60%;
+}
+.d-l2 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #E8D9F0;
+}
+.d-l2 .cv-big { font-size: 1rem; font-weight: 400; display: block; line-height: 1.3; }
+.d-l2 .cv-small { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(212,150,10,0.85); display: block; margin-top: 0.4em; }
+
+/* ── Celebration 1: Navy · gold bubble dots ── */
+.d-c1 {
+  background: #192B4A;
+  background-image:
+    radial-gradient(circle, rgba(212,150,10,0.6) 3px, transparent 3px),
+    radial-gradient(circle, rgba(212,150,10,0.3) 2px, transparent 2px);
+  background-size: 30px 30px, 14px 14px;
+  background-position: 0 0, 8px 8px;
+}
+.d-c1 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+.d-c1 .cv-big { font-size: 1.1rem; font-weight: 500; color: #F0BE40; display: block; }
+.d-c1 .cv-small { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(240,190,64,0.6); display: block; margin-top: 0.35em; }
+
+/* ── Celebration 2: White · diagonal color split ── */
+.d-c2 { background: #FFFFFF; }
+.d-c2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #E5533A 0%, #E5533A 42%, #fff 42%, #fff 58%, #2A7F62 58%, #2A7F62 100%);
+}
+.d-c2 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #16121F;
+  background: rgba(255,255,255,0.92);
+  padding: 0.4em 0.8em;
+  border-radius: 2px;
+}
+.d-c2 .cv-big { font-size: 1.15rem; font-weight: 600; display: block; }
+.d-c2 .cv-small { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(22,18,31,0.55); display: block; margin-top: 0.3em; }
+
+/* ── Sympathy 1: Soft sage · botanical dots ── */
+.d-s1 {
+  background: #E8EFE5;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(42,127,98,0.25) 12px, transparent 12px),
+    radial-gradient(ellipse at 75% 20%, rgba(42,127,98,0.18) 9px, transparent 9px),
+    radial-gradient(ellipse at 50% 60%, rgba(42,127,98,0.2) 14px, transparent 14px),
+    radial-gradient(ellipse at 15% 75%, rgba(42,127,98,0.15) 8px, transparent 8px),
+    radial-gradient(ellipse at 82% 70%, rgba(42,127,98,0.22) 11px, transparent 11px);
+}
+.d-s1 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #2C4428;
+}
+.d-s1 .cv-big { font-size: 0.95rem; font-weight: 400; display: block; line-height: 1.3; }
+.d-s1 .cv-small { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(44,68,40,0.55); display: block; margin-top: 0.4em; }
+
+/* ── Sympathy 2: Steel blue · horizontal bands ── */
+.d-s2 {
+  background: #5B7FA6;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 14px,
+    rgba(255,255,255,0.12) 14px,
+    rgba(255,255,255,0.12) 15px
+  );
+}
+.d-s2 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #F0EBE0;
+}
+.d-s2 .cv-big { font-size: 0.95rem; font-weight: 300; display: block; line-height: 1.35; }
+.d-s2 .cv-small { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(240,235,224,0.6); display: block; margin-top: 0.4em; }
+
+/* ── Just Because 1: Bold purple · yellow stripes ── */
+.d-j1 {
+  background: #6B2D8B;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 18px,
+    rgba(240,190,64,0.22) 18px,
+    rgba(240,190,64,0.22) 36px
+  );
+}
+.d-j1 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #F5E8FF;
+}
+.d-j1 .cv-big { font-size: 1.05rem; font-weight: 400; display: block; line-height: 1.25; }
+.d-j1 .cv-small { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(240,190,64,0.8); display: block; margin-top: 0.4em; }
+
+/* ── Just Because 2: Coral · bold diagonal white ── */
+.d-j2 {
+  background: #E5533A;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 14px,
+    rgba(255,255,255,0.15) 14px,
+    rgba(255,255,255,0.15) 28px
+  );
+}
+.d-j2::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 30%;
+  background: rgba(0,0,0,0.18);
+}
+.d-j2 .cv-inscription {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #fff;
+}
+.d-j2 .cv-big { font-size: 1.1rem; font-weight: 400; display: block; }
+.d-j2 .cv-small { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); display: block; margin-top: 0.4em; }
+
+/* ═══════════════════════════════
+   SHOP SECTION
+═══════════════════════════════ */
+.shop {
+  padding: var(--sp-xl) var(--sp-lg) var(--sp-2xl);
+  max-width: 1340px;
+  margin: 0 auto;
+}
+
+.shop-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-lg);
+  padding-bottom: var(--sp-lg);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.shop-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--t-3xl);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.shop-heading em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+.shop-count {
+  font-size: var(--t-sm);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+/* Categories */
+.categories {
+  display: flex;
+  gap: var(--sp-xs);
+  margin-bottom: var(--sp-xl);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.categories::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex-shrink: 0;
+  padding: 0.55em 1.2em;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+  white-space: nowrap;
+}
+.cat-pill:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.cat-pill.active {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+}
+
+/* Card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--sp-lg);
+}
+@media (min-width: 1100px) {
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 560px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-sm); }
+}
+
+/* Card item */
+.card-item {
+  display: flex;
+  flex-direction: column;
+}
+.card-item[data-hidden="true"] { display: none; }
+
+.card-thumb {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: var(--surface-alt);
+}
+.card-thumb .card-visual {
+  transition: transform 0.3s cubic-bezier(0.22, 0.68, 0, 1.1);
+}
+.card-thumb:hover .card-visual { transform: scale(1.025); }
+
+.card-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20,18,24,0.0);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--sp-sm);
+  transition: background 0.25s;
+  border-radius: var(--radius-lg);
+}
+.card-thumb:hover .card-thumb-overlay { background: rgba(20,18,24,0.38); }
+
+.card-add-btn {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.65em 1em;
+  border-radius: var(--radius);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s, transform 0.22s, background 0.15s;
+  cursor: pointer;
+  border: none;
+}
+.card-thumb:hover .card-add-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card-add-btn:hover { background: var(--coral); color: #fff; }
+
+.card-info {
+  padding: var(--sp-xs) 0 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2xs);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-category-tag {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.card-price {
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--t-xl);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+/* ═══════════════════════════════
+   STORY SECTION
+═══════════════════════════════ */
+.story {
+  background: var(--hero-bg);
+  padding: var(--sp-2xl) var(--sp-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.story-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2xl);
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .story-inner { grid-template-columns: 1fr; }
+}
+
+.story-text {}
+
+.story-eyebrow {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: var(--sp-md);
+}
+.story-eyebrow::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+
+.story-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--hero-text);
+  text-wrap: balance;
+  margin-bottom: var(--sp-md);
+  letter-spacing: -0.02em;
+}
+
+.story-body {
+  font-size: var(--t-lg);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--hero-soft);
+  max-width: 48ch;
+}
+.story-body + .story-body { margin-top: var(--sp-sm); }
+
+.story-values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  margin-top: var(--sp-xl);
+}
+
+.story-value {
+  display: flex;
+  gap: var(--sp-md);
+  align-items: flex-start;
+}
+
+.story-value-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.06);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--coral-lt);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.story-value-icon svg { width: 16px; height: 16px; }
+
+.story-value-text { }
+.story-value-title {
+  font-size: var(--t-base);
+  font-weight: 500;
+  color: var(--hero-text);
+  margin-bottom: 0.2em;
+}
+.story-value-desc {
+  font-size: var(--t-sm);
+  color: var(--hero-soft);
+  line-height: 1.6;
+}
+
+.story-card-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 460px;
+}
+@media (max-width: 760px) { .story-card-showcase { height: 300px; } }
+
+.story-card-big {
+  width: 210px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.4);
+  transform: rotate(-3deg);
+  transition: transform 0.4s;
+}
+@media (max-width: 760px) { .story-card-big { width: 160px; } }
+.story-card-showcase:hover .story-card-big { transform: rotate(0deg); }
+
+.story-card-sm {
+  width: 140px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.3);
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  transform: rotate(8deg);
+  z-index: 2;
+  transition: transform 0.4s;
+}
+@media (max-width: 760px) { .story-card-sm { width: 100px; } }
+.story-card-showcase:hover .story-card-sm { transform: rotate(5deg) translate(4px, -4px); }
+
+/* ═══════════════════════════════
+   NEWSLETTER
+═══════════════════════════════ */
+.newsletter {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: var(--sp-xl) var(--sp-lg);
+}
+
+.newsletter-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.nl-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--t-3xl);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: var(--sp-xs);
+  text-wrap: balance;
+}
+
+.nl-sub {
+  font-size: var(--t-base);
+  color: var(--text-soft);
+  margin-bottom: var(--sp-lg);
+}
+
+.nl-form {
+  display: flex;
+  gap: var(--sp-xs);
+  max-width: 440px;
+  margin: 0 auto;
+}
+@media (max-width: 500px) { .nl-form { flex-direction: column; } }
+
+.nl-input {
+  flex: 1;
+  padding: 0.85em 1.1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--t-base);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nl-input::placeholder { color: var(--text-faint); }
+.nl-input:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(229,83,58,0.12);
+}
+
+.nl-btn {
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.85em 1.75em;
+  border-radius: var(--radius);
+  font-size: var(--t-base);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nl-btn:hover { background: var(--coral); transform: translateY(-1px); }
+.nl-note {
+  font-size: var(--t-xs);
+  color: var(--text-faint);
+  margin-top: var(--sp-sm);
+}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer {
+  background: var(--hero-bg);
+  color: var(--hero-soft);
+  padding: var(--sp-xl) var(--sp-lg) var(--sp-lg);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--sp-xl);
+  padding-bottom: var(--sp-xl);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+@media (max-width: 760px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
+}
+@media (max-width: 480px) {
+  .footer-inner { grid-template-columns: 1fr; }
+}
+
+.footer-brand {}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--hero-text);
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-bottom: var(--sp-sm);
+}
+.footer-logo .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+.footer-tagline { font-size: var(--t-sm); line-height: 1.7; max-width: 28ch; }
+
+.footer-col {}
+.footer-col-heading {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hero-text);
+  margin-bottom: var(--sp-md);
+}
+.footer-col ul { display: flex; flex-direction: column; gap: var(--sp-xs); }
+.footer-col a {
+  font-size: var(--t-sm);
+  color: var(--hero-soft);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--hero-text); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: var(--sp-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+}
+
+.footer-copy { font-size: var(--t-xs); }
+
+.footer-stripe {
+  display: flex;
+  gap: 4px;
+}
+.footer-stripe span {
+  display: block;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: var(--sp-lg);
+  right: var(--sp-lg);
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.8em 1.4em;
+  border-radius: var(--radius-lg);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  z-index: 1000;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 0.68, 0, 1.2), opacity 0.3s;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { color: var(--jade-lt); font-size: 1.1em; }
+
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo">
+    <span class="dot" aria-hidden="true"></span>
+    Just Cards
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#">Custom Orders</a></li>
+    <li><a href="#">Wholesale</a></li>
+  </ul>
+
+  <div class="nav-end">
+    <button class="nav-icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark">
+      <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <button class="nav-icon-btn" id="bagBtn" aria-label="Shopping bag (0 items)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="bag-count" id="bagCount" style="display:none">0</span>
+    </button>
+    <a href="#shop" class="nav-cta">Browse Cards</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" aria-labelledby="hero-heading">
+
+  <div class="hero-text">
+    <div class="hero-label" aria-hidden="true">Handpicked · Small Batch · With Soul</div>
+
+    <h1 class="hero-headline" id="hero-heading">
+      Cards that<br>
+      make people<br>
+      <em>stop</em> &amp;<br>
+      <span class="gold-word">feel something.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Weddings, birthdays, love, sympathy, no reason at all —
+      every occasion deserves a card worth keeping.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#shop" class="btn-primary">Shop the Collection</a>
+      <a href="#story" class="btn-ghost-hero">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-cards" aria-hidden="true">
+    <!-- Wedding 1 -->
+    <div class="hero-card">
+      <div class="card-visual d-w1">
+        <div class="cv-inscription">
+          <span class="cv-big">Two Become One</span>
+          <span class="cv-small">With Love</span>
+        </div>
+      </div>
+    </div>
+    <!-- Birthday 2 -->
+    <div class="hero-card">
+      <div class="card-visual d-b2">
+        <div class="cv-inscription">
+          <span class="cv-big">Shine, Always</span>
+          <span class="cv-small">Happy Birthday</span>
+        </div>
+      </div>
+    </div>
+    <!-- Love 1 -->
+    <div class="hero-card">
+      <div class="card-visual d-l1">
+        <div class="cv-inscription">
+          <span class="cv-big">Head Over Heels</span>
+          <span class="cv-small">For You</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════ SHOP ═══════════ -->
+<section class="shop" id="shop" aria-labelledby="shop-heading">
+
+  <div class="shop-header">
+    <h2 class="shop-heading" id="shop-heading">The <em>Collection</em></h2>
+    <span class="shop-count" id="shopCount">Showing 12 cards</span>
+  </div>
+
+  <!-- Category filter pills -->
+  <div class="categories" role="list" aria-label="Filter by category">
+    <button class="cat-pill active" data-cat="all" role="listitem">All Cards</button>
+    <button class="cat-pill" data-cat="wedding"     role="listitem">Wedding</button>
+    <button class="cat-pill" data-cat="birthday"    role="listitem">Birthday</button>
+    <button class="cat-pill" data-cat="love"        role="listitem">Love</button>
+    <button class="cat-pill" data-cat="celebration" role="listitem">Celebration</button>
+    <button class="cat-pill" data-cat="sympathy"    role="listitem">Sympathy</button>
+    <button class="cat-pill" data-cat="justbecause" role="listitem">Just Because</button>
+  </div>
+
+  <!-- Cards grid -->
+  <div class="card-grid" id="cardGrid" role="list">
+
+    <!-- Wedding -->
+    <article class="card-item" data-category="wedding" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-w1">
+          <div class="cv-inscription">
+            <span class="cv-big">Two Become One</span>
+            <span class="cv-small">Wedding Card</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Two Become One">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Wedding</span>
+          <span class="card-price">$6.50</span>
+        </div>
+        <h3 class="card-name">Two Become One</h3>
+      </div>
+    </article>
+
+    <article class="card-item" data-category="wedding" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-w2">
+          <div class="cv-inscription">
+            <span class="cv-big">Forever Starts Now</span>
+            <span class="cv-small">Wedding Card</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Forever Starts Now">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Wedding</span>
+          <span class="card-price">$7.00</span>
+        </div>
+        <h3 class="card-name">Forever Starts Now</h3>
+      </div>
+    </article>
+
+    <!-- Birthday -->
+    <article class="card-item" data-category="birthday" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-b1">
+          <div class="cv-inscription">
+            <span class="cv-big">Another Trip Around the Sun</span>
+            <span class="cv-small">Birthday Card</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Another Trip Around the Sun">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Birthday</span>
+          <span class="card-price">$5.50</span>
+        </div>
+        <h3 class="card-name">Another Trip Around the Sun</h3>
+      </div>
+    </article>
+
+    <article class="card-item" data-category="birthday" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-b2">
+          <div class="cv-inscription">
+            <span class="cv-big">Shine, Always</span>
+            <span class="cv-small">Birthday Card</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Shine, Always">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Birthday</span>
+          <span class="card-price">$5.50</span>
+        </div>
+        <h3 class="card-name">Shine, Always</h3>
+      </div>
+    </article>
+
+    <!-- Love -->
+    <article class="card-item" data-category="love" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-l1">
+          <div class="cv-inscription">
+            <span class="cv-big">Head Over Heels</span>
+            <span class="cv-small">Love Card</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Head Over Heels">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Love</span>
+          <span class="card-price">$6.00</span>
+        </div>
+        <h3 class="card-name">Head Over Heels</h3>
+      </div>
+    </article>
+
+    <article class="card-item" data-category="love" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-l2">
+          <div class="cv-inscription">
+            <span class="cv-big">Still Think You're Everything</span>
+            <span class="cv-small">Love Card</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Still Think You're Everything">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Love</span>
+          <span class="card-price">$6.00</span>
+        </div>
+        <h3 class="card-name">Still Think You're Everything</h3>
+      </div>
+    </article>
+
+    <!-- Celebration -->
+    <article class="card-item" data-category="celebration" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-c1">
+          <div class="cv-inscription">
+            <span class="cv-big">Pop the Champagne</span>
+            <span class="cv-small">Congratulations</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Pop the Champagne">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Celebration</span>
+          <span class="card-price">$5.50</span>
+        </div>
+        <h3 class="card-name">Pop the Champagne</h3>
+      </div>
+    </article>
+
+    <article class="card-item" data-category="celebration" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-c2">
+          <div class="cv-inscription">
+            <span class="cv-big">They Did That</span>
+            <span class="cv-small">Congratulations</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="They Did That">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Celebration</span>
+          <span class="card-price">$6.50</span>
+        </div>
+        <h3 class="card-name">They Did That</h3>
+      </div>
+    </article>
+
+    <!-- Sympathy -->
+    <article class="card-item" data-category="sympathy" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-s1">
+          <div class="cv-inscription">
+            <span class="cv-big">Holding You in My Heart</span>
+            <span class="cv-small">With Sympathy</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Holding You in My Heart">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Sympathy</span>
+          <span class="card-price">$5.00</span>
+        </div>
+        <h3 class="card-name">Holding You in My Heart</h3>
+      </div>
+    </article>
+
+    <article class="card-item" data-category="sympathy" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-s2">
+          <div class="cv-inscription">
+            <span class="cv-big">You Are Not Alone</span>
+            <span class="cv-small">With Sympathy</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="You Are Not Alone">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Sympathy</span>
+          <span class="card-price">$5.00</span>
+        </div>
+        <h3 class="card-name">You Are Not Alone</h3>
+      </div>
+    </article>
+
+    <!-- Just Because -->
+    <article class="card-item" data-category="justbecause" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-j1">
+          <div class="cv-inscription">
+            <span class="cv-big">Just Because I Love You</span>
+            <span class="cv-small">Just Because</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="Just Because I Love You">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Just Because</span>
+          <span class="card-price">$5.50</span>
+        </div>
+        <h3 class="card-name">Just Because I Love You</h3>
+      </div>
+    </article>
+
+    <article class="card-item" data-category="justbecause" role="listitem">
+      <div class="card-thumb">
+        <div class="card-visual d-j2">
+          <div class="cv-inscription">
+            <span class="cv-big">No Occasion Needed</span>
+            <span class="cv-small">Just Because</span>
+          </div>
+        </div>
+        <div class="card-thumb-overlay">
+          <button class="card-add-btn" data-name="No Occasion Needed">Add to Bag</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-meta">
+          <span class="card-category-tag">Just Because</span>
+          <span class="card-price">$5.00</span>
+        </div>
+        <h3 class="card-name">No Occasion Needed</h3>
+      </div>
+    </article>
+
+  </div><!-- /card-grid -->
+</section>
+
+
+<!-- ═══════════ STORY ═══════════ -->
+<section class="story" id="story" aria-labelledby="story-heading">
+  <div class="story-inner">
+
+    <div class="story-text">
+      <div class="story-eyebrow">The Studio</div>
+      <h2 class="story-heading" id="story-heading">
+        Made for the moments<br>words almost can't hold.
+      </h2>
+      <p class="story-body">
+        Just Cards was born from a simple frustration: too many cards
+        that felt like filler. Generic. Forgettable. Tossed in a drawer.
+      </p>
+      <p class="story-body" style="margin-top: var(--sp-sm)">
+        We design every card to earn its place — in the envelope, in the
+        moment, and long after. Inspired by the bold pattern traditions
+        of West African textiles, the warmth of handwritten notes, and
+        the belief that paper goods should be as beautiful as the people
+        who send them.
+      </p>
+
+      <div class="story-values">
+        <div class="story-value">
+          <div class="story-value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="story-value-text">
+            <div class="story-value-title">Quality paper, always</div>
+            <div class="story-value-desc">300gsm heavyweight card stock with a soft-touch matte finish. Built to last.</div>
+          </div>
+        </div>
+        <div class="story-value">
+          <div class="story-value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+            </svg>
+          </div>
+          <div class="story-value-text">
+            <div class="story-value-title">Ships in 2 days</div>
+            <div class="story-value-desc">Every order packed with care and dispatched within 48 hours.</div>
+          </div>
+        </div>
+        <div class="story-value">
+          <div class="story-value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div class="story-value-text">
+            <div class="story-value-title">Designs with intention</div>
+            <div class="story-value-desc">Each card is drawn to carry a feeling — not just fill a slot on a shelf.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card-showcase" aria-hidden="true">
+      <div class="story-card-big">
+        <div class="card-visual d-c1">
+          <div class="cv-inscription">
+            <span class="cv-big">Pop the Champagne</span>
+            <span class="cv-small">Congratulations</span>
+          </div>
+        </div>
+      </div>
+      <div class="story-card-sm">
+        <div class="card-visual d-j1">
+          <div class="cv-inscription">
+            <span class="cv-big">Just Because I Love You</span>
+            <span class="cv-small">Just Because</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════ NEWSLETTER ═══════════ -->
+<section class="newsletter" aria-labelledby="nl-heading">
+  <div class="newsletter-inner">
+    <h2 class="nl-heading" id="nl-heading">New cards, first.</h2>
+    <p class="nl-sub">Join the list for new releases, seasonal drops, and the occasional love letter.</p>
+    <form class="nl-form" id="nlForm" novalidate>
+      <label for="nlEmail" class="sr-only">Email address</label>
+      <input
+        type="email"
+        id="nlEmail"
+        class="nl-input"
+        placeholder="your@email.com"
+        autocomplete="email"
+        required
+      >
+      <button type="submit" class="nl-btn">Subscribe</button>
+    </form>
+    <p class="nl-note">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="dot" aria-hidden="true"></span>
+        Just Cards
+      </div>
+      <p class="footer-tagline">Cards that make people stop and feel something. Made with intention, shipped with care.</p>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-heading">Shop</div>
+      <ul>
+        <li><a href="#shop">All Cards</a></li>
+        <li><a href="#">Wedding</a></li>
+        <li><a href="#">Birthday</a></li>
+        <li><a href="#">Love &amp; Romance</a></li>
+        <li><a href="#">Sympathy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-heading">Info</div>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#">Custom Orders</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Stockists</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-heading">Help</div>
+      <ul>
+        <li><a href="#">Shipping &amp; Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2025 Just Cards. All rights reserved.</span>
+    <div class="footer-stripe" aria-hidden="true">
+      <span style="background:#E5533A"></span>
+      <span style="background:#D4960A"></span>
+      <span style="background:#2A7F62"></span>
+      <span style="background:#5C2D7E"></span>
+      <span style="background:#192B4A"></span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg"></span>
+</div>
+
+
+<style>
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+</style>
+
+<script>
+// ── Theme toggle ──
+const html = document.documentElement;
+const sunIcon = document.getElementById('themeIconSun');
+const moonIcon = document.getElementById('themeIconMoon');
+const themeBtn = document.getElementById('themeToggle');
+
+function applyTheme(theme) {
+  html.setAttribute('data-theme', theme);
+  localStorage.setItem('jc-theme', theme);
+  if (theme === 'dark') {
+    sunIcon.style.display = 'none';
+    moonIcon.style.display = '';
+    themeBtn.setAttribute('aria-label', 'Switch to light mode');
+  } else {
+    sunIcon.style.display = '';
+    moonIcon.style.display = 'none';
+    themeBtn.setAttribute('aria-label', 'Switch to dark mode');
+  }
+}
+
+const savedTheme = localStorage.getItem('jc-theme');
+if (savedTheme) {
+  applyTheme(savedTheme);
+} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  applyTheme('dark');
+} else {
+  applyTheme('light');
+}
+
+themeBtn.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// ── Category filter ──
+const pills = document.querySelectorAll('.cat-pill');
+const cardItems = document.querySelectorAll('.card-item');
+const shopCount = document.getElementById('shopCount');
+
+function filterCards(cat) {
+  let visible = 0;
+  cardItems.forEach(item => {
+    const match = cat === 'all' || item.dataset.category === cat;
+    item.dataset.hidden = match ? 'false' : 'true';
+    if (match) visible++;
+  });
+  shopCount.textContent = `Showing ${visible} card${visible !== 1 ? 's' : ''}`;
+}
+
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    filterCards(pill.dataset.cat);
+  });
+});
+
+// ── Bag ──
+let bagCount = 0;
+const bagCountEl = document.getElementById('bagCount');
+const bagBtn = document.getElementById('bagBtn');
+
+function updateBag(n) {
+  bagCount = n;
+  if (bagCount > 0) {
+    bagCountEl.style.display = 'grid';
+    bagCountEl.textContent = bagCount;
+    bagBtn.setAttribute('aria-label', `Shopping bag (${bagCount} item${bagCount !== 1 ? 's' : ''})`);
+  } else {
+    bagCountEl.style.display = 'none';
+    bagBtn.setAttribute('aria-label', 'Shopping bag (0 items)');
+  }
+}
+
+// ── Add to bag ──
+const addBtns = document.querySelectorAll('.card-add-btn');
+addBtns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const name = btn.dataset.name;
+    updateBag(bagCount + 1);
+    showToast(`"${name}" added to bag`);
+  });
+});
+
+// ── Toast ──
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+let toastTimer;
+
+function showToast(msg) {
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ── Newsletter ──
+const nlForm = document.getElementById('nlForm');
+nlForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email) return;
+  nlForm.reset();
+  showToast('You\'re on the list. Welcome!');
+});
+
+// ── Smooth scroll for nav links ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
