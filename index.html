@@ -229,16 +229,6 @@ ul, ol { list-style: none; }
   }
 }
 
-/* Subtle grid texture */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 44px),
-    repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 44px);
-  pointer-events: none;
-}
 
 /* Kente stripe at bottom */
 .hero::after {
@@ -268,14 +258,6 @@ ul, ol { list-style: none; }
   text-transform: uppercase;
   color: var(--gold-lt);
   margin-bottom: var(--sp-md);
-}
-.hero-label::before {
-  content: '';
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--gold-lt);
-  flex-shrink: 0;
 }
 
 .hero-headline {
